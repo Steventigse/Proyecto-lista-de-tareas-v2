@@ -1,8 +1,7 @@
-# ui/app_tkinter.py
-
 import tkinter as tk
 from tkinter import ttk
 from servicios.tarea_servicio import TareaServicio
+
 
 class App:
     def __init__(self, root):
@@ -42,12 +41,23 @@ class App:
         # Evento doble clic (ratón)
         self.tree.bind("<Double-1>", self.doble_click_completar)
 
+        # ------------------------
+        # ATAJOS DE TECLADO
+        # ------------------------
+        self.root.bind("c", self.completar_tarea_evento)
+        self.root.bind("C", self.completar_tarea_evento)
+
+        self.root.bind("<Delete>", self.eliminar_tarea_evento)
+        self.root.bind("d", self.eliminar_tarea_evento)
+        self.root.bind("D", self.eliminar_tarea_evento)
+
+        self.root.bind("<Escape>", self.cerrar_app)
+
     # ------------------------
     # FUNCIONES
     # ------------------------
 
     def agregar_tarea_evento(self, event):
-        # Evento ENTER
         self.agregar_tarea()
 
     def agregar_tarea(self):
@@ -69,7 +79,7 @@ class App:
 
             self.servicio.completar_tarea(id_tarea)
 
-            # Feedback visual (color gris)
+            # Feedback visual (gris)
             self.tree.item(seleccion, tags=("completada",))
             self.tree.tag_configure("completada", foreground="gray")
 
@@ -84,5 +94,13 @@ class App:
             self.tree.delete(seleccion)
 
     def doble_click_completar(self, event):
-        # Evento mouse doble clic
         self.completar_tarea()
+
+    def completar_tarea_evento(self, event):
+        self.completar_tarea()
+
+    def eliminar_tarea_evento(self, event):
+        self.eliminar_tarea()
+
+    def cerrar_app(self, event):
+        self.root.quit()
